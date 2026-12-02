@@ -6,8 +6,9 @@ import (
 )
 
 var (
-	ErrValidation     = errors.New("validation error")
-	ErrAuthorNotFound = errors.New("author not found")
+	ErrValidation      = errors.New("validation error")
+	ErrAuthorNotFound  = errors.New("author not found")
+	ErrArticleNotFound = errors.New("article not found")
 )
 
 type Author struct {

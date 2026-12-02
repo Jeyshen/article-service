@@ -23,6 +23,7 @@ func (h *Handler) Routes() *http.ServeMux {
 	mux.HandleFunc("POST /authors", h.createAuthor)
 	mux.HandleFunc("POST /articles", h.createArticle)
 	mux.HandleFunc("GET /articles", h.listArticles)
+	mux.HandleFunc("PATCH /articles/{id}", h.updateArticle)
 	return mux
 }
 
@@ -81,6 +82,8 @@ func writeError(w http.ResponseWriter, err error) {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
 	case errors.Is(err, model.ErrAuthorNotFound):
 		writeJSON(w, http.StatusUnprocessableEntity, map[string]string{"error": "author not found"})
+	case errors.Is(err, model.ErrArticleNotFound):
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "article not found"})
 	default:
 		log.Printf("internal error: %v", err)
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "internal error"})
