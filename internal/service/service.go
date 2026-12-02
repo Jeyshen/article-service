@@ -12,6 +12,8 @@ import (
 type Repository interface {
 	CreateAuthor(ctx context.Context, a *model.Author) error
 	CreateArticle(ctx context.Context, a *model.Article) error
+	AuthorIDsByName(ctx context.Context, name string) ([]string, error)
+	ListArticles(ctx context.Context, p model.ListParams, authorIDs []string) ([]model.Article, error)
 }
 
 type Service struct {

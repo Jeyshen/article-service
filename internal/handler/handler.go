@@ -22,6 +22,7 @@ func (h *Handler) Routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /authors", h.createAuthor)
 	mux.HandleFunc("POST /articles", h.createArticle)
+	mux.HandleFunc("GET /articles", h.listArticles)
 	return mux
 }
 
